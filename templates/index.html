@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiMo Code Analyzer - AI-Powered Code Review</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🤖</span>
+                    <h1>MiMo Code Analyzer</h1>
+                    <span class="badge">AI-Powered</span>
+                </div>
+                <div class="header-info">
+                    <span class="powered-by">Powered by Xiaomi MiMo-V2.5</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="workspace">
+                <!-- Left Panel - Code Input -->
+                <div class="panel code-panel">
+                    <div class="panel-header">
+                        <h2>📝 Code Input</h2>
+                        <div class="panel-actions">
+                            <select id="language-select" class="select-input">
+                                <option value="auto">Auto-detect</option>
+                            </select>
+                            <button id="clear-btn" class="btn btn-secondary btn-small">Clear</button>
+                            <button id="sample-btn" class="btn btn-secondary btn-small">Sample</button>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <textarea id="code-input" class="code-editor" placeholder="Paste your code here..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Middle Panel - Analysis Options -->
+                <div class="panel options-panel">
+                    <div class="panel-header">
+                        <h2>⚙️ Analysis Options</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="analysis-types" id="analysis-types">
+                            <!-- Analysis type buttons will be inserted here -->
+                        </div>
+                        
+                        <div class="analyze-section">
+                            <button id="analyze-btn" class="btn btn-primary btn-large">
+                                <span class="btn-icon">🚀</span>
+                                <span>Analyze Code</span>
+                            </button>
+                        </div>
+
+                        <div class="stats-card" id="stats-card" style="display: none;">
+                            <h3>📊 Token Usage</h3>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-label">Prompt</span>
+                                    <span class="stat-value" id="prompt-tokens">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Completion</span>
+                                    <span class="stat-value" id="completion-tokens">0</span>
+                                </div>
+                                <div class="stat-item stat-total">
+                                    <span class="stat-label">Total</span>
+                                    <span class="stat-value" id="total-tokens">0</span>
+                                </div>
+                            </div>
+                            <div class="stats-meta">
+                                <span id="model-name">Model: mimo-v2.5-pro</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Results -->
+                <div class="panel results-panel">
+                    <div class="panel-header">
+                        <h2>📊 Analysis Results</h2>
+                        <div class="panel-actions">
+                            <button id="copy-btn" class="btn btn-secondary btn-small">Copy</button>
+                            <button id="export-btn" class="btn btn-secondary btn-small">Export</button>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div id="results-placeholder" class="results-placeholder">
+                            <div class="placeholder-icon">🔍</div>
+                            <p>Analysis results will appear here</p>
+                            <p class="placeholder-hint">Paste code and click "Analyze Code" to get started</p>
+                        </div>
+                        <div id="results-loading" class="results-loading" style="display: none;">
+                            <div class="loading-spinner"></div>
+                            <p>Analyzing your code with MiMo AI...</p>
+                        </div>
+                        <div id="results-content" class="results-content" style="display: none;"></div>
+                        <div id="results-error" class="results-error" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>Built for <a href="https://100t.xiaomimimo.com/" target="_blank">Xiaomi MiMo 100T Token Creator Program</a></p>
+                <p class="footer-tech">Using MiMo-V2.5-Pro API | OpenAI-Compatible</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
